@@ -1,0 +1,14 @@
+/* Public Testimonials Page */
+.testimonial-card {
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 12px;
+}
+
+.testimonial-card .rating i {
+  font-size: 1rem;
+}
+
+/* spacing helpers for mobile */
+@media (max-width: 992px) {
+  #submit-form { margin-top: 12px; }
+}

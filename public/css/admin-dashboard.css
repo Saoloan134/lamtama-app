@@ -1,0 +1,449 @@
+/* Admin Dashboard Styles - Modern UI/UX */
+
+/* KPI Grid */
+.kpi-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    margin-bottom: 24px;
+}
+
+@media (min-width: 700px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.kpi-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent, #2563eb);
+}
+
+.kpi-content {
+    padding-top: 14px;
+}
+
+.kpi-title {
+    color: #6b7280;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.kpi-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #111827;
+    margin-top: 8px;
+}
+
+/* Sales Card */
+.sales-card {
+    margin-bottom: 32px;
+}
+
+.sales-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px; /* more breathing room */
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sales-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.sales-body {
+    padding: 32px; /* increase overall inner spacing */
+}
+
+/* Filter Section */
+.filter-section {
+    margin-bottom: 28px;
+    padding-bottom: 28px; /* push content away from divider */
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    column-gap: 24px; /* wider horizontal spacing */
+    row-gap: 18px;    /* distinct vertical spacing between rows */
+    margin-bottom: 24px;
+}
+
+@media (min-width: 1024px) {
+    /* Make the first field wider on desktop for better visual balance */
+    .filter-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+}
+
+.filter-field label {
+    margin-bottom: 10px; /* a bit more space from input */
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    letter-spacing: .01em;
+}
+
+/* Ensure date fields aren't too narrow and align nicely */
+.sales-card .filter-field input[type="date"] {
+    min-width: 220px;
+}
+
+.filter-actions {
+    margin-top: 24px; /* separate buttons from fields */
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap; /* prevent crowding on medium widths */
+}
+
+.filter-actions .btn {
+    min-width: 120px;
+}
+
+/* Table Container */
+.table-container {
+    overflow-x: auto;
+    margin-top: 28px; /* clearer separation from filters */
+}
+
+.sales-table {
+    margin-bottom: 20px;
+}
+
+.sales-table th,
+.sales-table td {
+    padding: 14px 16px;
+}
+
+.sales-table th {
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.sales-table td {
+    color: #1f2937;
+}
+
+/* Pagination */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    margin-top: 24px;
+    border-top: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.pagination-container nav {
+    width: 100%;
+}
+
+.pagination-container ul {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.pagination-container li {
+    display: inline-block;
+}
+
+.pagination-container a,
+.pagination-container span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #284240;
+    font-size: 0.85rem;
+    min-width: 36px;
+    min-height: 36px;
+    transition: all 0.2s;
+}
+
+.pagination-container a:hover {
+    background-color: #f3f4f6;
+    border-color: #284240;
+    color: #284240;
+}
+
+.pagination-container .active span {
+    background-color: #284240;
+    color: white;
+    border-color: #284240;
+}
+
+.pagination-container .disabled span {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.pagination-container svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+/* Hide Previous/Next arrow buttons in pagination */
+.pagination-container li:first-child,
+.pagination-container li:last-child {
+    display: none;
+}
+
+/* Badge Styles */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge.confirmed {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge.canceled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Empty State */
+.empty-state {
+    padding: 56px 32px; /* slightly larger empty state for visual comfort */
+    text-align: center;
+    color: #9ca3af;
+    margin: 32px 0; /* give more air when no data */
+}
+
+.empty-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 1rem;
+    color: #6b7280;
+}
+
+/* Recent Orders Section */
+.recent-orders {
+    margin-top: 32px;
+}
+
+.section-header {
+    padding: 20px 24px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.section-body {
+    padding: 28px;
+}
+
+.recent-table th,
+.recent-table td {
+    padding: 14px 16px;
+}
+
+.recent-table th {
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.recent-table td {
+    color: #1f2937;
+}
+
+.view-btn {
+    background: #3b82f6;
+    color: #fff;
+    padding: 6px 10px;
+    font-size: .85rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.view-btn:hover {
+    background: #2563eb;
+}
+
+/* Bottom Grid */
+.bottom-grid {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 32px;
+}
+
+@media (max-width: 768px) {
+    .bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.action-btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 14px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid transparent;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-primary {
+    background-color: #284240;
+    color: white;
+    border: 1px solid #284240;
+}
+
+.btn-primary:hover {
+    background-color: #1f3331;
+    border-color: #1f3331;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #284240;
+    border: 1px solid #284240;
+}
+
+.btn-outline:hover {
+    background-color: #284240;
+    color: white;
+}
+
+/* System Status */
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.status-item:first-child {
+    padding-top: 0;
+}
+
+.status-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.status-label {
+    font-weight: 500;
+    color: #374151;
+    font-size: 1rem;
+}
+
+.status-value {
+    font-size: .95rem;
+    color: #6b7280;
+}
+
+/* Download Button */
+.download-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+}
+
+.download-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    transform: translateY(-1px);
+}

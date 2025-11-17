@@ -1,0 +1,44 @@
+/* Admin Status Badge Styles for Contacts, Consultations, and Testimonials */
+
+/* Contact Status Badges */
+.badge.new {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge.processing {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge.resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Consultation Status Badges */
+.badge.requested {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge.scheduled {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Testimonial Status Badges */
+.badge.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}

@@ -1,0 +1,23 @@
+/* Home Testimonials Carousel */
+.testi-section { padding: 56px 0; background: #fff; }
+.testi-header { display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; }
+.testi-title { font-size: 1.5rem; font-weight: 800; color:#1f2937; }
+.testi-sub { color:#6b7280; font-size:.95rem; }
+
+.testi-wrapper { position: relative; overflow: hidden; }
+.testi-track { display: flex; gap: 16px; /* width handled by cards */ }
+
+.testi-card { min-width: 300px; max-width: 320px; flex: 0 0 auto; background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:12px; box-shadow:0 6px 14px rgba(0,0,0,.06); padding:16px; }
+.testi-name { font-weight:700; color:#111827; margin: 0 0 6px 0; }
+.testi-rating { color:#f59e0b; letter-spacing: 2px; margin-bottom: 8px; }
+.testi-message { color:#374151; line-height:1.55; }
+
+/* edge fade */
+.testi-wrapper::before,
+.testi-wrapper::after { content:""; position:absolute; top:0; bottom:0; width:40px; pointer-events:none; z-index:2; }
+.testi-wrapper::before { left:0; background:linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+.testi-wrapper::after { right:0; background:linear-gradient(-90deg, #fff, rgba(255,255,255,0)); }
+
+@media (max-width: 640px) {
+  .testi-card { min-width: 260px; }
+}

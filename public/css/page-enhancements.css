@@ -1,0 +1,485 @@
+/**
+ * PAGE ENHANCEMENTS - Catalog, Konsultasi, Kontak, Tentang Kami
+ * Applies consistent cool animations across all pages
+ */
+
+/* ==================== PAGE HEADER ANIMATIONS ==================== */
+
+.page-hero,
+.catalog-hero,
+.consultation-hero,
+.contact-hero,
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #284240 0%, #3a5c5a 100%);
+    color: white;
+    padding: 80px 0;
+    animation: pageHeroFadeIn 1s ease-out;
+}
+
+@keyframes pageHeroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-hero::before,
+.catalog-hero::before,
+.consultation-hero::before,
+.contact-hero::before,
+.about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.page-hero h1,
+.catalog-hero h1,
+.consultation-hero h1,
+.contact-hero h1,
+.about-hero h1 {
+    position: relative;
+    z-index: 1;
+    font-weight: 800;
+    font-size: 2.5rem;
+    animation: slideInDown 0.8s ease-out;
+}
+
+.page-hero p,
+.catalog-hero p,
+.consultation-hero p,
+.contact-hero p,
+.about-hero p {
+    position: relative;
+    z-index: 1;
+    font-size: 1.1rem;
+    animation: slideInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== SECTION ANIMATIONS ==================== */
+
+.page-section,
+.catalog-section,
+.consultation-section,
+.contact-section,
+.about-section {
+    animation: sectionFadeIn 0.8s ease-out;
+}
+
+@keyframes sectionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== CARD ANIMATIONS ==================== */
+
+.package-card,
+.service-card,
+.feature-card,
+.team-member,
+.testimonial-card,
+.form-card {
+    animation: cardSlideUp 0.6s ease-out both;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.package-card:nth-child(1) { animation-delay: 0s; }
+.package-card:nth-child(2) { animation-delay: 0.1s; }
+.package-card:nth-child(3) { animation-delay: 0.2s; }
+.package-card:nth-child(4) { animation-delay: 0.3s; }
+
+.service-card:nth-child(1) { animation-delay: 0s; }
+.service-card:nth-child(2) { animation-delay: 0.1s; }
+.service-card:nth-child(3) { animation-delay: 0.2s; }
+
+.feature-card:nth-child(1) { animation-delay: 0s; }
+.feature-card:nth-child(2) { animation-delay: 0.1s; }
+.feature-card:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.package-card:hover,
+.service-card:hover,
+.feature-card:hover,
+.team-member:hover,
+.testimonial-card:hover,
+.form-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(40, 66, 64, 0.15);
+}
+
+/* ==================== BUTTON ANIMATIONS ==================== */
+
+.btn,
+.cta-button,
+button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover,
+.cta-button:hover,
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(40, 66, 64, 0.2);
+}
+
+.btn:active,
+.cta-button:active,
+button:active {
+    transform: translateY(0);
+}
+
+/* ==================== FORM ANIMATIONS ==================== */
+
+.form-group,
+.form-control,
+textarea {
+    animation: formElementFadeIn 0.6s ease-out both;
+}
+
+.form-group:nth-child(1) { animation-delay: 0s; }
+.form-group:nth-child(2) { animation-delay: 0.1s; }
+.form-group:nth-child(3) { animation-delay: 0.2s; }
+.form-group:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes formElementFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.form-control:focus,
+textarea:focus {
+    border-color: #284240;
+    box-shadow: 0 0 0 0.2rem rgba(40, 66, 64, 0.25);
+    transform: scale(1.02);
+}
+
+/* ==================== TEXT ANIMATIONS ==================== */
+
+h1, h2, h3, h4, h5, h6 {
+    animation: textFadeIn 0.6s ease-out;
+}
+
+@keyframes textFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== LIST ANIMATIONS ==================== */
+
+ul, ol {
+    list-style: none;
+    padding: 0;
+}
+
+ul li, ol li {
+    animation: listItemSlideIn 0.5s ease-out both;
+    padding-left: 30px;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+/* Exclude navigation links from checkmark styling */
+.nav-links li {
+    animation: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.nav-links li:before {
+    display: none;
+}
+
+ul li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #284240;
+    font-weight: bold;
+}
+
+ul li:nth-child(1) { animation-delay: 0s; }
+ul li:nth-child(2) { animation-delay: 0.05s; }
+ul li:nth-child(3) { animation-delay: 0.1s; }
+ul li:nth-child(4) { animation-delay: 0.15s; }
+ul li:nth-child(5) { animation-delay: 0.2s; }
+
+@keyframes listItemSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==================== IMAGE ANIMATIONS ==================== */
+
+img {
+    animation: imageReveal 0.8s ease-out;
+    max-width: 100%;
+    height: auto;
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== BADGE ANIMATIONS ==================== */
+
+.badge,
+.tag,
+.label {
+    animation: badgeFadeIn 0.6s ease-out;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    background: linear-gradient(135deg, #284240 0%, #3a5c5a 100%);
+    color: white;
+}
+
+@keyframes badgeFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==================== TABLE ANIMATIONS ==================== */
+
+table {
+    animation: tableFadeIn 0.8s ease-out;
+}
+
+tbody tr {
+    animation: tableRowFadeIn 0.5s ease-out both;
+    transition: all 0.3s ease;
+}
+
+tbody tr:nth-child(1) { animation-delay: 0s; }
+tbody tr:nth-child(2) { animation-delay: 0.05s; }
+tbody tr:nth-child(3) { animation-delay: 0.1s; }
+tbody tr:nth-child(4) { animation-delay: 0.15s; }
+tbody tr:nth-child(5) { animation-delay: 0.2s; }
+
+tbody tr:hover {
+    background-color: rgba(40, 66, 64, 0.05);
+    transform: scale(1.01);
+}
+
+@keyframes tableFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tableRowFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==================== ICON ANIMATIONS ==================== */
+
+i, .icon, .fa, .fas, .far, .fab {
+    transition: all 0.3s ease;
+}
+
+.icon-hover:hover i,
+.icon-hover:hover .icon {
+    transform: scale(1.2) rotate(5deg);
+    color: #284240;
+}
+
+/* ==================== COUNTER ANIMATIONS ==================== */
+
+.counter {
+    font-weight: 700;
+    font-size: 2rem;
+    color: #284240;
+}
+
+/* ==================== RESPONSIVE ADJUSTMENTS ==================== */
+
+@media (max-width: 768px) {
+    .page-hero h1,
+    .catalog-hero h1,
+    .consultation-hero h1,
+    .contact-hero h1,
+    .about-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .package-card:nth-child(1) { animation-delay: 0s; }
+    .package-card:nth-child(2) { animation-delay: 0.05s; }
+    .package-card:nth-child(3) { animation-delay: 0.1s; }
+    .package-card:nth-child(4) { animation-delay: 0.15s; }
+
+    .page-hero,
+    .catalog-hero,
+    .consultation-hero,
+    .contact-hero,
+    .about-hero {
+        padding: 50px 0;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== UTILITY ANIMATIONS ==================== */
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+.bounce-in {
+    animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounceIn {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

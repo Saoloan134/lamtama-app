@@ -1,0 +1,120 @@
+/* Consultation Page Styles */
+.consultation-hero {
+    background: linear-gradient(135deg, #284240 0%, #3a5c5a 100%);
+    color: white;
+    padding: 4rem 0 3rem;
+    text-align: center;
+}
+
+.consultation-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.consultation-hero p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+}
+
+.consultation-section {
+    padding: 3rem 0;
+    background: #f9fafb;
+}
+
+.consultation-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.consultation-form {
+    background: white;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.consultation-form h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: #284240;
+}
+
+.consultation-form .subtitle {
+    color: #6b7280;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    border-color: #284240;
+    box-shadow: 0 0 0 0.2rem rgba(40, 66, 64, 0.25);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: #284240;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-submit:hover {
+    background: #1f3331;
+    transform: translateY(-1px);
+}
+
+.alert-success {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.error-message {
+    font-size: 0.85rem;
+    color: #dc2626;
+    margin-top: 0.25rem;
+}
+
+.info-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-box h3 {
+    font-size: 1rem;
+    color: #0c4a6e;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.info-box ul {
+    margin: 0;
+    padding-left: 1.5rem;
+    color: #075985;
+}
+
+.info-box ul li {
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .consultation-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .consultation-form {
+        padding: 2rem 1.5rem;
+    }
+}

@@ -1,0 +1,438 @@
+/**
+ * ADVANCED COOL EFFECTS CSS
+ * Extra cool animations, particles, morphing, and more!
+ */
+
+/* ==================== PARTICLE CANVAS ==================== */
+
+.particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-particles] {
+    position: relative;
+    overflow: hidden;
+}
+
+[data-particles] > *:not(.particle-canvas) {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================== MORPHING SHAPES ==================== */
+
+[data-morph-shape] {
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+@keyframes morphShape {
+    0% {
+        border-radius: 12px;
+    }
+    50% {
+        border-radius: 50%;
+        transform: scale(1.05);
+    }
+    100% {
+        border-radius: 12px;
+    }
+}
+
+/* ==================== TEXT REVEAL ANIMATION ==================== */
+
+@keyframes revealChar {
+    from {
+        opacity: 0;
+        transform: translateY(10px) rotateX(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+[data-reveal-text] {
+    position: relative;
+    cursor: pointer;
+}
+
+[data-reveal-text] span {
+    display: inline-block;
+    transform-style: preserve-3d;
+}
+
+/* ==================== PROGRESS BARS ==================== */
+
+[data-progress-bar] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 100%);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #284240 0%, #3a5c5a 100%);
+    width: 0%;
+    transition: width 0.1s ease;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(40, 66, 64, 0.3);
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: progressShimmer 2s infinite;
+}
+
+@keyframes progressShimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.progress-label {
+    font-weight: 700;
+    color: #284240;
+    font-size: 0.9rem;
+}
+
+/* ==================== SCROLL SPY NAVIGATION ==================== */
+
+[data-scroll-spy] {
+    position: relative;
+    padding-bottom: 8px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+[data-scroll-spy]:hover {
+    color: #284240;
+    border-bottom-color: #c8b8aa;
+}
+
+[data-scroll-spy].active {
+    color: #284240;
+    font-weight: 600;
+    border-bottom-color: #284240;
+}
+
+/* ==================== FLOATING CTA BUTTON ==================== */
+
+[data-floating-cta] {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #284240 0%, #3a5c5a 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(40, 66, 64, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    animation: floatIn 0.6s ease-out 0.5s both;
+    overflow: hidden;
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+[data-floating-cta]:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 12px 32px rgba(40, 66, 64, 0.4);
+}
+
+[data-floating-cta]:active {
+    transform: scale(0.95);
+}
+
+@keyframes rippleFloat {
+    from {
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+    to {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* ==================== 3D FLIP CARDS ==================== */
+
+[data-flip-card] {
+    perspective: 1000px;
+    cursor: pointer;
+    height: 400px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+[data-flip-card]:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #284240 0%, #3a5c5a 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* ==================== GRADIENT TEXT ANIMATION ==================== */
+
+[data-gradient-text] {
+    background: linear-gradient(
+        45deg,
+        #284240 0%,
+        #3a5c5a 25%,
+        #c8b8aa 50%,
+        #3a5c5a 75%,
+        #284240 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientFlow 6s ease infinite;
+    font-weight: 800;
+}
+
+@keyframes gradientFlow {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ==================== STAGGERED LIST ANIMATIONS ==================== */
+
+[data-stagger-list] {
+    list-style: none;
+    padding: 0;
+}
+
+[data-stagger-list] li {
+    opacity: 0;
+    animation: slideInRight 0.6s ease-out forwards;
+}
+
+[data-stagger-list] li:nth-child(1) { animation-delay: 0s; }
+[data-stagger-list] li:nth-child(2) { animation-delay: 0.1s; }
+[data-stagger-list] li:nth-child(3) { animation-delay: 0.2s; }
+[data-stagger-list] li:nth-child(4) { animation-delay: 0.3s; }
+[data-stagger-list] li:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==================== GLOW EFFECTS ==================== */
+
+[data-glow] {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+[data-glow]:hover {
+    box-shadow: 0 0 20px rgba(40, 66, 64, 0.4),
+                0 0 40px rgba(200, 184, 170, 0.2);
+}
+
+/* ==================== SMOOTH SCROLL ANCHOR ==================== */
+
+[data-scroll-anchor] {
+    scroll-margin-top: 80px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==================== PULSE ANIMATION ==================== */
+
+[data-pulse] {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* ==================== BOUNCE ANIMATION ==================== */
+
+[data-bounce] {
+    animation: bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ==================== ROTATE ANIMATION ==================== */
+
+[data-rotate] {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== GLITCH EFFECT ==================== */
+
+[data-glitch] {
+    position: relative;
+    animation: glitch 3s ease infinite;
+}
+
+@keyframes glitch {
+    0% {
+        text-shadow: 2px 0 #ff00de, -2px 0 #00ffff;
+    }
+    14% {
+        text-shadow: 2px 0 #ff00de, -2px 0 #00ffff;
+    }
+    15% {
+        text-shadow: -2px 0 #ff00de, 2px 0 #00ffff;
+    }
+    49% {
+        text-shadow: -2px 0 #ff00de, 2px 0 #00ffff;
+    }
+    50% {
+        text-shadow: 2px 0 #ff00de, -2px 0 #00ffff;
+    }
+    100% {
+        text-shadow: 2px 0 #ff00de, -2px 0 #00ffff;
+    }
+}
+
+/* ==================== NEON GLOW ==================== */
+
+[data-neon] {
+    color: #284240;
+    text-shadow: 0 0 10px rgba(40, 66, 64, 0.8),
+                 0 0 20px rgba(200, 184, 170, 0.6),
+                 0 0 30px rgba(40, 66, 64, 0.4);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* ==================== RESPONSIVE ADJUSTMENTS ==================== */
+
+@media (max-width: 768px) {
+    [data-floating-cta] {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    [data-flip-card] {
+        height: 300px;
+    }
+
+    .particle-canvas {
+        display: none;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

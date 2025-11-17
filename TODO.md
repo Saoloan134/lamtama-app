@@ -1,0 +1,3 @@
+- [x] Update DashboardController.php to add counts for ambulances, coffins, funerals, and consultations
+- [x] Update dashboard.blade.php to display new metric cards with consistent styling
+- [x] Test the dashboard to ensure new metrics are functional and displayed correctly
